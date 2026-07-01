@@ -1,0 +1,9 @@
+.env
+.env.local
+artifacts/
+dist/
+node_modules/
+output/
+cache/
+coverage/
+*.local.json

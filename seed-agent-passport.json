@@ -1,0 +1,42 @@
+{
+  "contract": "0x39Ad7F4990f7C4C595cDEC3c8A783875802A2Dd9",
+  "agentId": 1,
+  "handle": "aspro-passport-agent",
+  "owner": "0x96790696a3A19a6D76e58926aADbf58e881876BF",
+  "operator": "0x96790696a3A19a6D76e58926aADbf58e881876BF",
+  "metadataUri": "https://explorer.ritualfoundation.org/address/0x39Ad7F4990f7C4C595cDEC3c8A783875802A2Dd9",
+  "score": 96,
+  "lastHeartbeat": "1782743372558",
+  "txs": [
+    {
+      "label": "registerAgent",
+      "hash": "0x65b74aa11240186269b3a28f4d3bc242bca156f2aad532d32926a80aae49a874",
+      "gasUsed": "213076"
+    },
+    {
+      "label": "addCapability:agent-passport-registry",
+      "hash": "0x4078f8df684c4dd2b5b51361e3199d146e641e9dc9ab1b679cedbcf54504add7",
+      "gasUsed": "208077"
+    },
+    {
+      "label": "addCapability:heartbeat-writer",
+      "hash": "0x9831db7bed6a7e1d11c224cfe37d2d8d93c2138dbe879c7c1943eee36304e7fc",
+      "gasUsed": "190989"
+    },
+    {
+      "label": "addCapability:public-attestation-log",
+      "hash": "0x04e7da4d9ed8af4a88618b06c62e6190b60321e27095e82d040ba24929b03872",
+      "gasUsed": "191025"
+    },
+    {
+      "label": "heartbeat",
+      "hash": "0xb12c7aefbad672f21bd03d8d1de1c09e912818becddf88e971ec2ceb3245ed56",
+      "gasUsed": "31758"
+    },
+    {
+      "label": "attest",
+      "hash": "0xb2fd6aabeb24e31e76d527f0a99b08bc10d391a0df1be102c9a3a42e7aa789d7",
+      "gasUsed": "259179"
+    }
+  ]
+}

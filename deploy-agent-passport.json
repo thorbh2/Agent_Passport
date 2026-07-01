@@ -1,0 +1,8 @@
+{
+  "contract": "AgentPassport",
+  "address": "0x39Ad7F4990f7C4C595cDEC3c8A783875802A2Dd9",
+  "deployTx": "0x76444e764b5a74465c7d22120b9825b4113a198b5033f4798f15e86cbf316de8",
+  "deployer": "0x96790696a3A19a6D76e58926aADbf58e881876BF",
+  "gasUsed": "1269921",
+  "chainId": 1979
+}
