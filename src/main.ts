@@ -365,8 +365,30 @@ function formatHexEther(hexValue: string) {
 
 function metadataLabel(uri: string) {
   if (!uri) return "metadata not set";
-  if (uri.length <= 44) return uri;
-  return `${uri.slice(0, 28)}...${uri.slice(-12)}`;
+  try {
+    const parsed = new URL(uri);
+    const fragment = parsed.hash.replace("#", "");
+    if (fragment) return fragment.replace(/[-_]+/g, " ");
+
+    const pathParts = parsed.pathname.split("/").filter(Boolean);
+    const lastPart = pathParts[pathParts.length - 1] || parsed.hostname;
+    const host = parsed.hostname.replace("explorer.ritualfoundation.org", "explorer");
+    if (/^0x[0-9a-fA-F]{40}$/.test(lastPart)) return `${host} / ${shortAddress(lastPart)}`;
+    if (lastPart.length <= 24) return `${host} / ${lastPart}`;
+    return `${host} / ${lastPart.slice(0, 14)}...${lastPart.slice(-6)}`;
+  } catch {
+    if (uri.length <= 34) return uri;
+    return `${uri.slice(0, 20)}...${uri.slice(-8)}`;
+  }
+}
+
+function uriLink(uri: string) {
+  const safeUri = escapeHtml(uri);
+  const label = escapeHtml(metadataLabel(uri));
+  if (/^https?:\/\//i.test(uri)) {
+    return `<a class="uri-link" href="${safeUri}" title="${safeUri}" target="_blank" rel="noreferrer">${label}</a>`;
+  }
+  return `<code title="${safeUri}">${label}</code>`;
 }
 
 function graphCapabilityLabel(capability: CapabilityRecord, index: number) {
@@ -758,12 +780,12 @@ function renderPassport() {
     <h3>${escapeHtml(activeAgent.handle)}</h3>
     <p>Owner ${escapeHtml(shortAddress(activeAgent.owner))}. Operator ${escapeHtml(shortAddress(activeAgent.operator))}. Metadata ${escapeHtml(metadataLabel(activeAgent.metadataUri))}.</p>
     <div class="field-row">
-      <span>Owner</span><code>${escapeHtml(activeAgent.owner)}</code>
-      <span>Operator</span><code>${escapeHtml(activeAgent.operator)}</code>
-      <span>Metadata URI</span><code>${escapeHtml(activeAgent.metadataUri)}</code>
+      <span>Owner</span><code title="${escapeHtml(activeAgent.owner)}">${escapeHtml(shortAddress(activeAgent.owner))}</code>
+      <span>Operator</span><code title="${escapeHtml(activeAgent.operator)}">${escapeHtml(shortAddress(activeAgent.operator))}</code>
+      <span>Metadata URI</span>${uriLink(activeAgent.metadataUri)}
     </div>
     <div class="chips">
-      ${activeAgent.capabilities.length ? activeAgent.capabilities.map((capability) => `<code title="${escapeHtml(capability.capabilityHash)}">${escapeHtml(metadataLabel(capability.capabilityUri))}</code>`).join("") : "<span class=\"muted\">No capabilities written yet.</span>"}
+      ${activeAgent.capabilities.length ? activeAgent.capabilities.map((capability) => `<a class="uri-link" href="${escapeHtml(capability.capabilityUri)}" title="${escapeHtml(capability.capabilityUri)} / ${escapeHtml(capability.capabilityHash)}" target="_blank" rel="noreferrer">${escapeHtml(metadataLabel(capability.capabilityUri))}</a>`).join("") : "<span class=\"muted\">No capabilities written yet.</span>"}
     </div>
     <div class="attestation-list">
       ${activeAgent.attestations.length
