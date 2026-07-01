@@ -7,3 +7,5 @@ output/
 cache/
 coverage/
 *.local.json
+
+.vercel
