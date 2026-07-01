@@ -92,7 +92,8 @@ type ExplorerWalletProfile = {
   };
 };
 
-const contractAddress = import.meta.env.VITE_AGENT_PASSPORT_ADDRESS || "";
+const deployedAgentPassportAddress = "0x39Ad7F4990f7C4C595cDEC3c8A783875802A2Dd9";
+const contractAddress = import.meta.env.VITE_AGENT_PASSPORT_ADDRESS || deployedAgentPassportAddress;
 const rpcUrl = import.meta.env.VITE_RITUAL_RPC_URL || "https://rpc.ritualfoundation.org";
 const chainId = Number(import.meta.env.VITE_RITUAL_CHAIN_ID || 1979);
 const chainHex = `0x${chainId.toString(16)}`;
